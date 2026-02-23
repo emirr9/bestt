@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIREX BEATS</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:#0f0f0f;
+    color:white;
+}
+
+header{
+    text-align:center;
+    padding:40px;
+    background:linear-gradient(90deg,#111,#1c1c1c);
+}
+
+h1{
+    font-size:42px;
+    letter-spacing:3px;
+}
+
+.beat-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+    padding:30px;
+}
+
+.beat-card{
+    background:#1a1a1a;
+    padding:20px;
+    border-radius:15px;
+    transition:0.3s;
+}
+
+.beat-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 10px 20px rgba(0,255,150,0.2);
+}
+
+select,button{
+    width:100%;
+    margin-top:10px;
+    padding:8px;
+    border:none;
+    border-radius:8px;
+}
+
+button{
+    background:#00ff99;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#00cc77;
+}
+
+.cart{
+    position:fixed;
+    bottom:0;
+    left:0;
+    width:100%;
+    background:#111;
+    padding:15px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.cart button{
+    width:auto;
+    padding:10px 20px;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>MIREX BEATS</h1>
+    <p>Premium Type Beats Store</p>
+</header>
+
+<section class="beat-container" id="beats"></section>
+
+<div class="cart">
+    <div id="cart-info">Sepet: 0₺</div>
+    <button onclick="checkout()">Satın Al</button>
+</div>
+
+<script>
+
+const beats = [
+"Dark Trap Beat",
+"Melodic Drill Beat",
+"Emotional Piano Beat",
+"Hard Rage Beat",
+"Detroit Type Beat",
+"UK Drill Beat",
+"Love Trap Beat",
+"Freestyle Type Beat",
+"Club Banger Beat",
+"Sad Guitar Beat"
+];
+
+const prices = {
+"MP3 Lease":300,
+"WAV Lease":600,
+"Exclusive":2500
+};
+
+let cart = [];
+let total = 0;
+
+const container = document.getElementById("beats");
+
+beats.forEach((beat,i)=>{
+    container.innerHTML += `
+    <div class="beat-card">
+        <h3>${beat}</h3>
+        <audio controls>
+            <source src="beat${i+1}.mp3" type="audio/mpeg">
+        </audio>
+
+        <select id="license${i}">
+            <option value="MP3 Lease">MP3 Lease - 300₺</option>
+            <option value="WAV Lease">WAV Lease - 600₺</option>
+            <option value="Exclusive">Exclusive - 2500₺</option>
+        </select>
+
+        <button onclick="addToCart(${i})">Sepete Ekle</button>
+    </div>
+    `;
+});
+
+function addToCart(i){
+    const license = document.getElementById("license"+i).value;
+    const price = prices[license];
+    cart.push(beats[i]+" - "+license+" ("+price+"₺)");
+    total += price;
+    document.getElementById("cart-info").innerText = "Sepet: "+total+"₺";
+}
+
+function checkout(){
+    if(cart.length===0){
+        alert("Sepet boş!");
+        return;
+    }
+
+    let message = "Merhaba, şu beatleri almak istiyorum:%0A%0A";
+    cart.forEach(item=>{
+        message += item+"%0A";
+    });
+    message += "%0AToplam: "+total+"₺";
+
+    window.open("https://wa.me/905000000000?text="+message);
+}
+
+</script>
+
+</body>
+</html>
